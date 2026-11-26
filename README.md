@@ -5,13 +5,13 @@ Two woodworking concepts for hanging eight adult bicycles vertically by their fr
 | Design | Structure | Lumber estimate |
 |---|---|---:|
 | Rev B, three supports | All 2×4; three support frames, two 36 in bays and two rear diagonals. | **C$63.71** at Swanson’s for 15 eight-foot and two ten-foot 2×4s; **C$74.64** at the earlier Home Depot Kitchener West prices. |
-| Two-support prototype | No middle frame. Continuous 77 in 2×8 header on two end bearing blocks, one full-width rear 2×4 diagonal and one lower tie. End centers are 72 in apart. | **C$56.60** at Swanson’s listed prices: ten 8 ft 2×4s, one 10 ft 2×4 and one 8 ft 2×8. |
+| All-2×4 two-support prototype | No middle frame or header seat blocks. Two continuous 77 in 2×4 header rails, one lower tie and one full-width rear diagonal. End centers are 72 in apart. | **C$47.83** at Swanson’s listed prices: twelve 8 ft 2×4s and one 10 ft 2×4. |
 
-The two-support variant saves **C$7.11 in lumber** at the listed prices. It is a redesign, not a recommendation to remove the center support from Rev B. It keeps the original eight hook locations. Two separate modules pushed together leave **15 1/2 in**, not 9 in, between the nearest hooks. Check actual bike clearances during insertion and removal; the models show reference shapes, not a guarantee of fit.
+The two-support variant saves **C$15.88 in lumber** at the listed prices. It preserves the Rev B header layout and all eight hook locations, but doubles the span between supports. Without seat blocks, the rail-to-post screws transfer the load. It is a prototype, not a recommendation to remove the center support from Rev B. Two separate modules pushed together leave **15 1/2 in**, not 9 in, between the nearest hooks. Check actual bike clearances during insertion and removal; the models show reference shapes, not a guarantee of fit.
 
 ## Lumber sourcing in Kitchener–Waterloo
 
-Listed prices are in **CAD per board**, before tax, hardware and delivery. Prices and stock can change. New wood for the load-bearing members should be straight, dry and grade-stamped No. 2 or better. The quoted Swanson’s 2×8 needs its grade confirmed at purchase.
+Listed prices are in **CAD per board**, before tax, hardware and delivery. Prices and stock can change. New wood for the load-bearing members should be straight, dry and grade-stamped No. 2 or better. The 2×8 listings are price comparisons only; neither current design needs one.
 
 | Source | 2×4 × 8 ft | 2×4 × 10 ft | 2×4 × 12 ft | Other notes |
 |---|---:|---:|---:|---|
@@ -37,9 +37,9 @@ The two idealized static geometries use identical load locations. A 20 kg bike i
 | Side B only | 2, 4, 6, 8 | 784.5 N |
 | Left half across both faces | 1, 2, 3, 4 | 784.5 N, 392.3 N per face group |
 
-The model uses approximate isotropic wood (E = 12 GPa, ν = 0.10, density = 500 kg/m³), vertical gravity, bonded contacts and fixed skid undersides. The two-support model starts from 32 automatically detected contacts and a 19 mm maximum mesh edge. The numerical load arms are **not hardware or fabrication parts**. The calculation does not establish a safe working load and does not check sliding, uplift and tip-over, real fastener or hook strength, wood splitting, creep, or horizontal racking.
+The comparison setup uses approximate isotropic wood (E = 12 GPa, ν = 0.10, density = 500 kg/m³), vertical gravity, bonded contacts and fixed skid undersides. The numerical load arms are **not hardware or fabrication parts**. This setup cannot establish a safe working load or check sliding, uplift and tip-over, real fastener or hook strength, wood splitting, creep, or horizontal racking.
 
-All four cases were submitted in a separate SimScale project for the two-support geometry. Submission is not a result; no numerical result is used here to recommend removing the center support. The Community plan warned that numerical post-processing may be limited by its run allowance.
+No runs were submitted for the current all-2×4 two-support revision. The earlier two-support SimScale project used a 2×8 with seat blocks; its results do not apply to this revision.
 
 **Hardware limit:** the [Everbilt 5/16 × 5 in screw-in hook](https://www.homedepot.ca/product/1000827202) is rated for **25 lb**, not **20 kg (44.1 lb)**. Use a compatible hook rated for the actual bike and intended mounting. Check joint details and freestanding stability independently before use.
 

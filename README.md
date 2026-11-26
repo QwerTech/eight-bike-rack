@@ -56,10 +56,12 @@ Canadian prices checked 2026-11-26, before tax and shipping. Stock can change. R
 
 | Hook | Listed rating | C$ each / 10 | Availability and fit notes |
 |---|---:|---:|---|
+| [Stinson bicycle hook 2-pack, K-W Surplus](https://thesurplusstore.ca/products/120196-bicycle-hook-25lb-2pk-stinson) | 25 lb | $1.99 per 2 / $9.95 | Lowest listed price for lighter bikes; Kitchener shelf stock not verified. Not for 20 kg bikes. |
 | [Everbilt 5/16 × 5 in screw-in, Home Depot](https://www.homedepot.ca/product/1000827202) | 25 lb | $1.97 / $19.70 | Kitchener West showed 118. Not for 20 kg bikes. |
 | **[Onward 2252B screw-in, Alf Curtis](https://www.alfcurtis.com/2850603/product/Onward-2252B)** | **60 lb** | **$2.99 / $29.90** | Peterborough ship-to-store option shown; no local stock or delivered quote confirmed. |
 | [Onward 2252B screw-in, Preston Hardware](https://www.prestonhardware.com/product/onward-2252b-bicycle-hook-red/) | 60 lb | $3.59 / $35.90 | Ottawa showed 10. For ten shipped to Kitchener–Waterloo, **$55.89** before tax under the [published shipping policy](https://www.prestonhardware.com/frequently-asked-questions/#faq-shipping-delivery); verify checkout. |
-| [Powerfist 8321275 screw-in, Princess Auto](https://www.princessauto.com/product/pa0008321275-3-3-4-in-heavy-duty-bicycle-tool-hook/PA0008321275) | 33 lb | $5.99 / $59.90 | Online availability shown, local pickup unchecked. Not for 20 kg bikes. |
+| [Powerfist 8321275 screw-in, Princess Auto](https://www.princessauto.com/product/pa0008321275-3-3-4-in-heavy-duty-bicycle-tool-hook/PA0008321275) | 33 lb | $5.99 / $59.90 | Kitchener pickup shown; quantity not verified. Not for 20 kg bikes. |
+| [Vertical Bike Hook 9514142, Princess Auto](https://www.princessauto.com/en/product/pa0009514142-vertical-bike-hook/PA0009514142) | Not listed | $5.99 / $59.90 | Kitchener pickup shown; quantity not verified. Don't use for a 20 kg bike without a confirmed rating. |
 | [Stinson 54064 large bike hook, RONA+](https://www.rona.ca/en/product/large-bike-hook-black-00336034) | 75 lb listed | $8.69 / $86.90 | Kitchener page showed 10 but also an orderability warning. Confirm stock and the rating for side-face mounting. |
 | [Husky vertical wall-mount bike hook, Home Depot](https://www.homedepot.ca/product/1001854687) | 50 lb | $8.98 / $89.80 | Kitchener West showed 2. Can mount directly per the listing; verify its plate and screw pattern fit the cleat. |
 | [Mastercraft 046-8420-4 screw-in, Canadian Tire](https://www.canadiantire.ca/en/pdp/mastercraft-screw-mount-bike-hook-bike-hanger-12-x-12-x-1-5-in-up-to-34-kgs-0468420p.html) | 75 lb vertical; 40 lb horizontal | $8.99 / $89.90 | Kitchener West showed 53. Do not assume the 75 lb rating applies with the shank driven horizontally into a cleat. |
@@ -76,35 +78,41 @@ Import the **design STEP** into Onshape for the assembly, reference bikes and in
 
 | Version | Design STEP | Drawings | STEP previews | Static geometry |
 |---|---|---|---|---|
-| **Eleven bikes, two-support prototype** | [CAD](_attachments/eight-bike-rack/11-bike-rack-two-support.step) | [Prototype plan](_attachments/eight-bike-rack/11-bike-rack-two-support-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png) · [Bare frame](_attachments/eight-bike-rack/11-bike-rack-two-support-frame-preview.png) | — |
-| Eight bikes, two-support prototype | [CAD](_attachments/eight-bike-rack/8-bike-rack-two-support.step) | [Prototype plan](_attachments/eight-bike-rack/8-bike-rack-two-support-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/8-bike-rack-two-support-preview.png) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-two-support-static-study.step) |
-| Eight bikes, Rev B | [CAD](_attachments/eight-bike-rack/8-bike-rack-rev-b.step) | [Build plan](_attachments/eight-bike-rack/8-bike-rack-rev-b-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/8-bike-rack-rev-b-preview.png) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-static-study.step) |
-| Four bikes, Rev B (historical) | [CAD](_attachments/eight-bike-rack/4-bike-rack-rev-b.step) | [Combined Rev B plan](_attachments/eight-bike-rack/bike-rack-rev-b-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/4-bike-rack-rev-b-preview.png) | — |
+| **Eleven bikes, two-support prototype** | [CAD](_attachments/eight-bike-rack/11-bike-rack-two-support.step) | [Prototype plan](_attachments/eight-bike-rack/11-bike-rack-two-support-build-plan.pdf) | [Full frame](_attachments/eight-bike-rack/11-bike-rack-two-support-frame-preview.png) · [With bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png) | — |
+| Eight bikes, two-support prototype | [CAD](_attachments/eight-bike-rack/8-bike-rack-two-support.step) | [Prototype plan](_attachments/eight-bike-rack/8-bike-rack-two-support-build-plan.pdf) | [Full frame](_attachments/eight-bike-rack/8-bike-rack-two-support-frame-preview.png) · [With bikes](_attachments/eight-bike-rack/8-bike-rack-two-support-preview.png) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-two-support-static-study.step) |
+| Eight bikes, Rev B | [CAD](_attachments/eight-bike-rack/8-bike-rack-rev-b.step) | [Build plan](_attachments/eight-bike-rack/8-bike-rack-rev-b-build-plan.pdf) | [Full frame](_attachments/eight-bike-rack/8-bike-rack-rev-b-frame-preview.png) · [With bikes](_attachments/eight-bike-rack/8-bike-rack-rev-b-preview.png) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-static-study.step) |
+| Four bikes, Rev B (historical) | [CAD](_attachments/eight-bike-rack/4-bike-rack-rev-b.step) | [Combined Rev B plan](_attachments/eight-bike-rack/bike-rack-rev-b-build-plan.pdf) | [Full frame](_attachments/eight-bike-rack/4-bike-rack-rev-b-frame-preview.png) · [With bikes](_attachments/eight-bike-rack/4-bike-rack-rev-b-preview.png) | — |
 | Original four bikes (historical) | [CAD](_attachments/eight-bike-rack/four-bike-rack.step) | [Build plan](_attachments/eight-bike-rack/four-bike-rack-build-plan.pdf) | [Frame](_attachments/eight-bike-rack/four-bike-rack-preview.png) | — |
 
 **Generator sources:** [original rack](_attachments/eight-bike-rack/bike_rack.py), [Rev B](_attachments/eight-bike-rack/bike_rack_rev_b.py), [Rev B study](_attachments/eight-bike-rack/bike_rack_static_model.py), [two-support designs](_attachments/eight-bike-rack/bike_rack_two_support.py). Use Python 3.12, `build123d` 0.11.1 and `reportlab` 5.0.0. Run `python bike_rack_two_support.py --bikes 11` for the eleven-bike design or `--bikes 8` for the eight-bike design and study geometry.
 
 ## Design gallery
 
-These pictures were rendered directly from the design STEP files. Outlines and contrasting wood tones show where separate boards touch: the upright uses two 2×4s side by side, and the skid uses two 2×4s stacked flat. The CAD geometry is unchanged. The original four-bike model has solid 4×4 supports and does not include reference bikes.
+Each all-2×4 design has a full-frame view and a loaded view. The camera angles, dark seams and color key pick out both boards in each upright and skid. Upright boards sit side by side; skid boards are stacked flat. The boards touch in the unchanged CAD. The original four-bike model has solid 4×4 supports and does not include reference bikes.
 
 ### Eleven bikes, two supports
 
-![Eleven-bike rack with reference bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png)
-
 ![Eleven-bike frame without the reference bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-frame-preview.png)
+
+![Eleven-bike rack with reference bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png)
 
 ![Close-up showing two side-by-side 2×4s in the upright and two stacked 2×4s in the floor skid](_attachments/eight-bike-rack/11-bike-rack-two-support-end-detail.png)
 
 ### Eight bikes, two supports
 
+![Eight-bike full frame showing both 2×4s in each upright and skid](_attachments/eight-bike-rack/8-bike-rack-two-support-frame-preview.png)
+
 ![Eight-bike rack with two supports and one rear diagonal](_attachments/eight-bike-rack/8-bike-rack-two-support-preview.png)
 
 ### Eight bikes, Rev B
 
+![Rev B eight-bike full frame with three doubled uprights and skids](_attachments/eight-bike-rack/8-bike-rack-rev-b-frame-preview.png)
+
 ![Rev B eight-bike rack with three supports and two rear diagonals](_attachments/eight-bike-rack/8-bike-rack-rev-b-preview.png)
 
 ### Four bikes, Rev B
+
+![Rev B four-bike full frame showing the paired 2×4s](_attachments/eight-bike-rack/4-bike-rack-rev-b-frame-preview.png)
 
 ![Rev B four-bike rack made of 2x4s, with reference bikes](_attachments/eight-bike-rack/4-bike-rack-rev-b-preview.png)
 

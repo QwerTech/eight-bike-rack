@@ -1,17 +1,22 @@
-# Freestanding eight-bike rack
+# Freestanding 2×4 bike racks
 
-Two woodworking concepts for hanging eight adult bicycles vertically by their front wheels. Both use a **9 in projected hook pitch**, with the bikes alternating between the two faces and two heights. That gives **18 in between bikes on the same face**, with rim seats at **68 1/2 in and 82 1/2 in**. The frame is **78 1/2 in wide × 72 in deep × 88 1/2 in high**. The reference bikes occupy approximately **92 × 82 × 91 in** when parked; allow additional room to lift, turn and walk.
+Woodworking concepts for hanging adult bicycles vertically by their front wheels. The layouts use a **9 in projected hook pitch**, alternating faces and rim-seat heights of **68 1/2 in and 82 1/2 in**. That gives **18 in between bikes on the same face**.
 
 | Design | Structure | Lumber estimate |
 |---|---|---:|
-| Rev B, three supports | All 2×4; three support frames, two 36 in bays and two rear diagonals. | **C$63.71** at Swanson’s for 15 eight-foot and two ten-foot 2×4s; **C$74.64** at the earlier Home Depot Kitchener West prices. |
-| All-2×4 two-support prototype | No middle frame or header seat blocks. Two continuous 77 in 2×4 header rails, one lower tie and one full-width rear diagonal. End centers are 72 in apart. | **C$47.83** at Swanson’s listed prices: twelve 8 ft 2×4s and one 10 ft 2×4. |
+| Eight bikes, Rev B | All 2×4; three support frames, two 36 in bays and two rear diagonals. | **C$63.71** at Swanson’s for 15 eight-foot and two ten-foot 2×4s; **C$74.64** at the earlier Home Depot Kitchener West prices. |
+| Eight bikes, two supports | No middle frame or header seat blocks. Two continuous 77 in 2×4 header rails, one lower tie and one full-width rear diagonal. End centers are 72 in apart. | **C$47.83** at Swanson’s listed prices: twelve 8 ft 2×4s and one 10 ft 2×4. |
+| **Eleven bikes, two supports** | Two continuous **95 1/2 in** header rails, one lower tie, and one rear diagonal cut from a **90 in blank**. Inset supports are **79 in** on center. | **C$53.25** for fifteen full-length **8 ft 2×4s** at Swanson’s listed prices. |
 
-The two-support variant saves **C$15.88 in lumber** at the listed prices. It preserves the Rev B header layout and all eight hook locations, but doubles the span between supports. Without seat blocks, the rail-to-post screws transfer the load. It is a prototype, not a recommendation to remove the center support from Rev B. Two separate modules pushed together leave **15 1/2 in**, not 9 in, between the nearest hooks. Check actual bike clearances during insertion and removal; the models show reference shapes, not a guarantee of fit.
+**Eleven is the geometric limit at 9 in pitch on straight, unspliced 8 ft headers:** eleven centers span 90 in; twelve would span 99 in before any end margin. The first and last hooks are 2 3/4 in from their rail ends and overhang the support centers by 5 1/2 in. There are six bikes on side A and five on side B. The frame is **95 1/2 × 72 × 88 1/2 in**; the parked reference envelope is about **119 × 82 × 91 in**, before aisles. Do not place eleven-bike modules end-to-end touching: their closest hooks would be only **5 1/2 in** apart and on the same face.
+
+![Eleven-bike rack rendered from the STEP assembly](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png)
+
+The two eight-bike frames are **78 1/2 × 72 × 88 1/2 in**; parked reference bikes occupy about **92 × 82 × 91 in**. Two eight-bike modules touching leave **15 1/2 in** between their nearest hooks. For all variants, check actual bike clearances during insertion and removal. The two-support concepts are prototypes, not a recommendation to remove the center support from an existing Rev B.
 
 ## Lumber sourcing in Kitchener–Waterloo
 
-Listed prices are in **CAD per board**, before tax, hardware and delivery. Prices and stock can change. New wood for the load-bearing members should be straight, dry and grade-stamped No. 2 or better. The 2×8 listings are price comparisons only; neither current design needs one.
+Listed prices are in **CAD per board**, before tax, hardware and delivery. Prices and stock can change. New wood for the load-bearing members should be straight, dry and grade-stamped No. 2 or better. The 2×8 listings are price comparisons only; the current designs do not need one.
 
 | Source | 2×4 × 8 ft | 2×4 × 10 ft | 2×4 × 12 ft | Other notes |
 |---|---:|---:|---:|---|
@@ -26,7 +31,7 @@ Swanson’s was the cheapest new-lumber basket found with listed prices for ever
 
 For larger savings, look for **unused job leftovers**. [Habitat ReStore Waterloo Region](https://www.habitatwr.ca/site/restore-locations-habitat-for-humanity-waterloo) showed its online lumber listing sold out, and no comparable graded bundle was confirmed in local classifieds. Rev B can be cut from 18 full-length 8 ft boards with a different cut layout: **C$54 at $3 per board**. Confirm quantity, lengths, condition and grade. Avoid pallet wood, ungraded rough-sawn stock, and wet or damaged pieces for structural members. Home Depot Kitchener West listed 1×3 and 1×4 furring at $3.16 and $3.96, respectively; neither is a substitute for the specified 2× members.
 
-## Load-study method and limitations
+## Eight-bike load-study method and limitations
 
 The two idealized static geometries use identical load locations. A 20 kg bike is modeled as **196.133 N vertically downward at the rim seat**, 3.3 in from its mounting face. Load faces have equal area. Side A is stations 1/3/5/7 and side B is 2/4/6/8. “Left half” means global −X, stations 1–4, not the viewer’s left from either face.
 
@@ -39,7 +44,7 @@ The two idealized static geometries use identical load locations. A 20 kg bike i
 
 The comparison setup uses approximate isotropic wood (E = 12 GPa, ν = 0.10, density = 500 kg/m³), vertical gravity, bonded contacts and fixed skid undersides. The numerical load arms are **not hardware or fabrication parts**. This setup cannot establish a safe working load or check sliding, uplift and tip-over, real fastener or hook strength, wood splitting, creep, or horizontal racking.
 
-No runs were submitted for the current all-2×4 two-support revision. The earlier two-support SimScale project used a 2×8 with seat blocks; its results do not apply to this revision.
+No runs were submitted for the current all-2×4 two-support designs. The earlier two-support SimScale project used a 2×8 with seat blocks; its results do not apply. The eleven-bike geometry is not load-rated, and geometric fit does not establish a safe working load.
 
 **Hardware limit:** the [Everbilt 5/16 × 5 in screw-in hook](https://www.homedepot.ca/product/1000827202) is rated for **25 lb**, not **20 kg (44.1 lb)**. Use a compatible hook rated for the actual bike and intended mounting. Check joint details and freestanding stability independently before use.
 
@@ -47,11 +52,12 @@ No runs were submitted for the current all-2×4 two-support revision. The earlie
 
 Import the **design STEP** into Onshape for the assembly, reference bikes and inch dimensions. The dimension marks are imported geometry, not editable Onshape constraints. Hide the reference-bike and dimension groups for woodworking. Import the **study STEP** into the solver; it includes only structural volumes and numerical rim-seat pads.
 
-| Version | Design STEP | Drawings | Static geometry |
-|---|---|---|---|
-| Eight bikes, Rev B | [CAD](_attachments/eight-bike-rack/8-bike-rack-rev-b.step) | [Build plan](_attachments/eight-bike-rack/8-bike-rack-rev-b-build-plan.pdf) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-static-study.step) |
-| Eight bikes, two-support prototype | [CAD](_attachments/eight-bike-rack/8-bike-rack-two-support.step) | [Prototype plan](_attachments/eight-bike-rack/8-bike-rack-two-support-build-plan.pdf) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-two-support-static-study.step) |
-| Four bikes, Rev B (historical) | [CAD](_attachments/eight-bike-rack/4-bike-rack-rev-b.step) | [Combined Rev B plan](_attachments/eight-bike-rack/bike-rack-rev-b-build-plan.pdf) | — |
-| Original four bikes (historical) | [CAD](_attachments/eight-bike-rack/four-bike-rack.step) | [Build plan](_attachments/eight-bike-rack/four-bike-rack-build-plan.pdf) | — |
+| Version | Design STEP | Drawings | STEP previews | Static geometry |
+|---|---|---|---|---|
+| **Eleven bikes, two-support prototype** | [CAD](_attachments/eight-bike-rack/11-bike-rack-two-support.step) | [Prototype plan](_attachments/eight-bike-rack/11-bike-rack-two-support-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png) · [Bare frame](_attachments/eight-bike-rack/11-bike-rack-two-support-frame-preview.png) | — |
+| Eight bikes, two-support prototype | [CAD](_attachments/eight-bike-rack/8-bike-rack-two-support.step) | [Prototype plan](_attachments/eight-bike-rack/8-bike-rack-two-support-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/8-bike-rack-two-support-preview.png) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-two-support-static-study.step) |
+| Eight bikes, Rev B | [CAD](_attachments/eight-bike-rack/8-bike-rack-rev-b.step) | [Build plan](_attachments/eight-bike-rack/8-bike-rack-rev-b-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/8-bike-rack-rev-b-preview.png) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-static-study.step) |
+| Four bikes, Rev B (historical) | [CAD](_attachments/eight-bike-rack/4-bike-rack-rev-b.step) | [Combined Rev B plan](_attachments/eight-bike-rack/bike-rack-rev-b-build-plan.pdf) | — | — |
+| Original four bikes (historical) | [CAD](_attachments/eight-bike-rack/four-bike-rack.step) | [Build plan](_attachments/eight-bike-rack/four-bike-rack-build-plan.pdf) | — | — |
 
-**Generator sources:** [original rack](_attachments/eight-bike-rack/bike_rack.py), [Rev B](_attachments/eight-bike-rack/bike_rack_rev_b.py), [Rev B study](_attachments/eight-bike-rack/bike_rack_static_model.py), [two-support design and study](_attachments/eight-bike-rack/bike_rack_two_support.py). These use Python 3.12, `build123d` 0.11.1 and `reportlab` 5.0.0.
+**Generator sources:** [original rack](_attachments/eight-bike-rack/bike_rack.py), [Rev B](_attachments/eight-bike-rack/bike_rack_rev_b.py), [Rev B study](_attachments/eight-bike-rack/bike_rack_static_model.py), [two-support designs](_attachments/eight-bike-rack/bike_rack_two_support.py). Use Python 3.12, `build123d` 0.11.1 and `reportlab` 5.0.0. Run `python bike_rack_two_support.py --bikes 11` for the eleven-bike design or `--bikes 8` for the eight-bike design and study geometry.

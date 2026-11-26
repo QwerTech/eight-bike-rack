@@ -42,6 +42,11 @@ class RevBStation(Station):
         return HIGH_SEAT if self.high else LOW_SEAT
 
 
+def station_layout(n):
+    return [RevBStation(i + 1, (i - (n - 1) / 2) * 9, "AB"[i % 2],
+                        i % 4 in (1, 2)) for i in range(n)]
+
+
 def spec(n):
     if n == 4:
         posts, rail = [-24.5, 24.5], 54.0
@@ -49,9 +54,7 @@ def spec(n):
         posts, rail = [-36.0, 0.0, 36.0], 77.0
     else:
         raise ValueError(f"No verified layout for {n} stations")
-    slots = [RevBStation(i + 1, (i - (n - 1) / 2) * 9, "AB"[i % 2],
-                         i % 4 in (1, 2)) for i in range(n)]
-    return posts, rail, slots
+    return posts, rail, station_layout(n)
 
 
 def orient(st):
@@ -96,13 +99,16 @@ def storage_hook(st):
 
 
 def rack_parts(n):
-    posts, rail, slots = spec(n)
+    return layout_parts(*spec(n))
+
+
+def layout_parts(posts, rail, slots, *, post_numbers=None):
     wood = []
 
     def add(shape, name, color=TIMBER):
         wood.append(named(shape, name, color))
 
-    for i, x in enumerate(posts, 1):
+    for i, x in zip(post_numbers or range(1, len(posts) + 1), posts):
         outer_sign = -1 if i == 1 else 1
         edge = x + outer_sign * HALF
         for layer in (0, 1):
@@ -254,7 +260,7 @@ def dimension_model(posts, rail, slots):
     def segment(a, b):
         marks.append(named(tube(a, b, .055), "Dimension line", "#3565a4"))
 
-    width = posts[-1] - posts[0] + 2 * (HALF + 1.5)
+    width = max(rail, posts[-1] - posts[0] + 2 * (HALF + 1.5))
     front, end = -40, width / 2 + 11
     for a, b, z, value in [(-width/2, width/2, -4, f"{width:g} in frame width"),
                            (-rail/2, rail/2, -9, f"{rail:g} in rails"),

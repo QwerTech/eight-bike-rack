@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Generate the eight-bike, two-support prototype and its separate FEA geometry."""
+"""Generate the eight- or eleven-bike two-support prototypes."""
 
+from argparse import ArgumentParser
 from collections import Counter
+from dataclasses import dataclass
 from itertools import combinations
-from math import hypot, isclose
+from math import ceil, hypot, isclose
 
 from build123d import Compound, export_step, import_step
 from reportlab.lib.pagesizes import landscape, letter
@@ -11,38 +13,61 @@ from reportlab.pdfgen.canvas import Canvas
 
 import bike_rack_rev_b as base
 from bike_rack import A_COL, BEAM, BRACE, IN, INK, MUTED, OUT, PALE, TIMBER
-from bike_rack import copy, dim, dot, line, poly, prism, rect, solid_box, text, v
+from bike_rack import copy, dim, dot, line, poly, rect, solid_box, text, v
 
-POSTS = (-36, 36)
 HEADER_TOPS = (base.TOP, base.LOW_HEADER)
 HEADER_SCREWS = tuple(top - offset for top in HEADER_TOPS for offset in (1, 2.5))
-PART_LENGTH = {
-    "F": 72, "P": 61, "H": 77, "D": 84, "U": 33.25, "L": 19.25, "E": 31.5,
-}
-CUTS = (
+
+
+@dataclass(frozen=True)
+class Layout:
+    count: int
+    half_span: float
+    rail: float
+    diagonal_blank: float
+    cuts: tuple[tuple[int, int, str], ...]
+
+    @property
+    def posts(self):
+        return (-self.half_span, self.half_span)
+
+    @property
+    def width(self):
+        return max(self.rail, 2 * (self.half_span + base.HALF + 1.5))
+
+    @property
+    def stem(self):
+        return f"{self.count}-bike-rack-two-support"
+
+
+EIGHT = Layout(8, 36, 77, 84, (
     (4, 8, "F L"),
     (4, 8, "P U"),
     (2, 8, "H"),
     (1, 8, "E E E"),
     (1, 8, "D"),
     (1, 10, "H E"),
-)
+))
+ELEVEN = Layout(11, 39.5, 95.5, 90, (
+    (4, 8, "F L"),
+    (4, 8, "P U"),
+    (3, 8, "H"),
+    (1, 8, "D"),
+    (1, 8, "E E E"),
+    (1, 8, "E U L"),
+    (1, 8, "U"),
+))
 
 
-def parts():
-    _, _, stations = base.spec(8)
-    old_wood, hooks = base.rack_parts(8)
-    wood = [p for p in old_wood if p.label.startswith(
-        ("F1.", "F3.", "P1.", "P3.", "E1", "E3", "H1 ", "H2 ", "R ")
-    )]
-    wood.append(base.named(prism([(x, -1.5, z) for x, z in base.rear_diag(*POSTS)], (0, -1.5, 0)),
-                           "D - 2x4 full-width diagonal", BRACE))
-    wood.extend(old_wood[-len(stations):])
+def parts(layout):
+    stations = base.station_layout(layout.count)
+    wood, hooks = base.layout_parts(layout.posts, layout.rail, stations, post_numbers=(1, 3))
+    next(p for p in wood if p.label.startswith("D1 ")).label = "D - 2x4 full-width diagonal"
     return wood, hooks, stations
 
 
-def screw_paths(stations):
-    for x, s in zip(POSTS, (-1, 1)):
+def screw_paths(layout, stations):
+    for x, s in zip(layout.posts, (-1, 1)):
         for y in base.SKID_STITCHES:
             yield (x, y, 3), (0, 0, -1), 2.5
         for z in base.POST_STITCHES:
@@ -52,7 +77,7 @@ def screw_paths(stations):
                 yield (x + s * (base.HALF + 1.5), side * y, z), (-s, 0, 0), 3.5
         for z in (*HEADER_SCREWS, base.LOWER_TIE - 1, base.LOWER_TIE - 2.5):
             yield (x, 3, z), (0, -1, 0), 3.5
-    for x, z in zip(POSTS, (9, 38)):
+    for x, z in zip(layout.posts, (9, 38)):
         for offset in (-1, 1):
             yield (x, -3, z + offset), (0, 1, 0), 3.5
     for st in stations:
@@ -61,9 +86,9 @@ def screw_paths(stations):
             yield (st.x, 1.5 if sign == 1 else 3, z), (0, sign, 0), 3.5
 
 
-def check_screws(wood, stations):
+def check_screws(layout, wood, stations):
     counts = Counter()
-    for start, direction, length in screw_paths(stations):
+    for start, direction, length in screw_paths(layout, stations):
         counts[length] += 1
         hits = []
         for depth in (.2, 1.495, 1.505, length - .01):
@@ -72,7 +97,8 @@ def check_screws(wood, stations):
             assert len(members) == 1, (start, depth, members)
             hits.append(members[0])
         assert hits[0] == hits[1] and hits[2] != hits[1], (start, hits)
-    assert counts == {2.5: 18, 3.5: 64}
+    assert counts == {2.5: 18, 3.5: 32 + 4 * layout.count}
+    return counts
 
 
 def write_step(assembly, filename):
@@ -84,15 +110,18 @@ def write_step(assembly, filename):
     return readback
 
 
-def write_design(wood, hooks, stations):
-    check_screws(wood, stations)
-    assert len(wood) == 24
+def write_design(layout, wood, hooks, stations):
+    screws = check_screws(layout, wood, stations)
+    assert len(wood) == 16 + layout.count
     assert all(isclose(a / IN, b, abs_tol=.001) for a, b in zip(
-        Compound(children=wood).bounding_box().size, (78.5, 72, 88.5)
+        Compound(children=wood).bounding_box().size, (layout.width, base.SKID_LENGTH, base.FRAME_HEIGHT)
     ))
-    assert [(p.label.split()[0], round(p.bounding_box().center().X / IN))
-            for p in wood if p.label.startswith(("F1.1 ", "F3.1 "))] == [("F1.1", -36), ("F3.1", 36)]
+    assert [(p.label.split()[0], round(p.bounding_box().center().X / IN, 4))
+            for p in wood if p.label.startswith(("F1.1 ", "F3.1 "))] == list(zip(("F1.1", "F3.1"), layout.posts))
     assert all(b.x - a.x == 9 for a, b in zip(stations, stations[1:]))
+    for side in "AB":
+        same_face = [st for st in stations if st.side == side]
+        assert all(b.x - a.x == 18 and abs(b.seat - a.seat) == 14 for a, b in zip(same_face, same_face[1:]))
     for a, b in combinations(wood + hooks, 2):
         assert not base.overlaps(a, b), (a.label, b.label)
     bikes = [base.reference_bike(st) for st in stations]
@@ -105,15 +134,20 @@ def write_design(wood, hooks, stations):
     for a, b in combinations(bikes, 2):
         assert not base.overlaps(a, b), (a.label, b.label)
 
-    marks = base.dimension_model(POSTS, 77, stations)
+    marks = base.dimension_model(layout.posts, layout.rail, stations)
     model = base.named(Compound(children=[
         base.named(Compound(children=wood + hooks), "Rack - wood and schematic hooks"),
         base.named(Compound(children=bikes), "Reference bikes - hide for woodworking"),
         marks,
-    ]), "Eight-bike rack - all-2x4 two-support prototype")
-    imported = write_step(model, "8-bike-rack-two-support.step")
+    ]), f"{layout.count}-bike rack - all-2x4 two-support prototype")
+    imported = write_step(model, f"{layout.stem}.step")
     assert len(imported.children) == 3
+    rack_group, bike_group, marks_group = imported.children
+    assert len(rack_group.children) == len(wood) + len(hooks)
+    assert len(bike_group.children) == layout.count and marks_group.solids()
     print(f"Design: {len(wood)} wood parts, {len(hooks)} hooks, {len(imported.solids())} STEP solids")
+    envelope = tuple(ceil(n / IN) for n in Compound(children=wood + hooks + bikes).bounding_box().size)
+    return envelope, screws
 
 
 def load_face(part, station):
@@ -146,9 +180,9 @@ def write_static(wood, stations):
     print(f"Study: {len(imported.solids())} STEP solids and eight verified equal-area top load faces")
 
 
-def page(c, number, title, subtitle):
+def page(c, layout, number, title, subtitle):
     rect(c, 0, 602, 792, 10, A_COL)
-    text(c, 36, 568, "FREESTANDING EIGHT-BIKE RACK / ALL-2x4 TWO-SUPPORT PROTOTYPE", 10, A_COL, True)
+    text(c, 36, 568, f"FREESTANDING {layout.count}-BIKE RACK / ALL-2x4 TWO-SUPPORT PROTOTYPE", 10, A_COL, True)
     text(c, 36, 535, title, 26, INK, True)
     text(c, 36, 510, subtitle, 10, MUTED)
     line(c, 36, 495, 756, 495)
@@ -157,25 +191,26 @@ def page(c, number, title, subtitle):
     text(c, 756, 24, f"{number} / 3", 8, MUTED, align="right")
 
 
-def layout_page(c, stations):
-    page(c, 1, "Two end frames, no middle leg",
-         "Two 77-inch 2x4 header rails lap onto the end posts. A continuous rear diagonal ties the two frames together.")
+def layout_page(c, layout, stations, envelope):
+    page(c, layout, 1, "Two support frames, no middle leg",
+         f"Two {base.inch(layout.rail)} 2x4 header rails lap onto the posts. A continuous rear diagonal ties the frames together.")
     text(c, 36, 470, "ROW VIEW FROM SIDE B", 11, A_COL, True)
     xz = lambda x, z: (230 + x * 3, 126 + z * 3)
     box = lambda x, z, w, h, color: rect(c, *xz(x, z), 3 * w, 3 * h, color, INK)
-    for x in POSTS:
-        box(x - 1.75, 0, 3.5, 64, TIMBER)
+    for x in layout.posts:
+        box(x - 1.75, 0, 3.5, base.TOP, TIMBER)
     for z in (*HEADER_TOPS, base.LOWER_TIE):
-        box(-38.5, z - base.RAIL_H, 77, base.RAIL_H, BEAM)
-    poly(c, [xz(x, z) for x, z in base.rear_diag(*POSTS)], BRACE, MUTED)
+        box(-layout.rail / 2, z - base.RAIL_H, layout.rail, base.RAIL_H, BEAM)
+    poly(c, [xz(x, z) for x, z in base.rear_diag(*layout.posts)], BRACE, MUTED)
     for st in stations:
         box(st.x - .75, base.BACKER_BOTTOM, 1.5, st.seat + 6 - base.BACKER_BOTTOM, PALE)
         dot(c, *xz(st.x, st.seat), 2.7, st.color)
     for a, b in zip(stations, stations[1:]):
         dim(c, xz(a.x, 102), xz(b.x, 102), '9"', xz(a.x, a.seat + 6), xz(b.x, b.seat + 6))
-    dim(c, xz(-36, -8), xz(36, -8), '72" support centers', xz(-36, 0), xz(36, 0))
-    text(c, 36, 77, 'Wood envelope: 78 1/2" wide x 72" deep x 88 1/2" high.', 10)
-    text(c, 36, 58, 'Reference parked envelope: about 92" x 82" x 91", before aisle clearance.', 9.5, MUTED)
+    a, b = layout.posts
+    dim(c, xz(a, -8), xz(b, -8), f"{base.inch(b - a)} support centers", xz(a, 0), xz(b, 0))
+    text(c, 36, 77, f'Wood envelope: {base.inch(layout.width)} wide x 72" deep x 88 1/2" high.', 10)
+    text(c, 36, 58, 'Parked envelope: about %d" x %d" x %d", before aisle clearance.' % envelope, 9.5, MUTED)
 
     line(c, 424, 92, 424, 475)
     text(c, 448, 470, "END VIEW WITH REFERENCE BIKES", 11, A_COL, True)
@@ -197,65 +232,83 @@ def layout_page(c, stations):
     c.showPage()
 
 
-def cuts_page(c, stations):
-    page(c, 2, "Cut list and station dimensions",
+def cuts_page(c, layout, stations, screws):
+    page(c, layout, 2, "Cut list and station dimensions",
          "Use dry, straight, grade-stamped No. 2 or better 2x4 lumber (1 1/2 x 3 1/2 actual size).")
     text(c, 36, 471, "CUT MAP", 11, A_COL, True)
     text(c, 408, 471, "HOOKS / MEASURE FROM LEFT HEADER END", 11, A_COL, True)
-    totals = Counter()
-    for i, (qty, feet, codes) in enumerate(CUTS):
+    lengths = {
+        "F": base.SKID_LENGTH, "P": base.TOP - base.SKID_H, "H": layout.rail,
+        "D": layout.diagonal_blank, "U": 33.25, "L": 19.25, "E": 31.5,
+    }
+    totals, stock = Counter(), Counter()
+    for i, (qty, feet, codes) in enumerate(layout.cuts):
         y = 439 - i * 22
         items = codes.split()
-        assert .125 + sum(PART_LENGTH[key] + .125 for key in items) <= 12 * feet
+        assert .125 + sum(lengths[key] + .125 for key in items) <= 12 * feet
+        stock[feet] += qty
         for key in items:
             totals[key] += qty
         rect(c, 36, y - 6, 344, 20, PALE if i % 2 == 0 else "#ffffff")
         text(c, 43, y, f"{qty} x 2x4 x {feet} ft", 10, INK, True)
-        text(c, 155, y, " + ".join(f"{key} {base.inch(PART_LENGTH[key])}" for key in items), 10)
-    assert totals == {"F": 4, "P": 4, "H": 3, "D": 1, "U": 4, "L": 4, "E": 4}
-    copy(c, 36, 309, 344, '<b>Cut key:</b> F skid ply, P post ply, H rail (H1, H2 or lower tie R), '
+        text(c, 155, y, " + ".join(f"{key} {base.inch(lengths[key])}" for key in items), 10)
+    high = sum(st.high for st in stations)
+    assert totals == {"F": 4, "P": 4, "H": 3, "D": 1, "U": high, "L": layout.count - high, "E": 4}
+    copy(c, 36, 286, 344, '<b>Cut key:</b> F skid ply, P post ply, H rail (H1, H2 or lower tie R), '
          'D row diagonal blank, U high cleat, L low cleat, E skid brace blank.<br/>'
-         '<b>Kerf:</b> Allow 1/8" per cut and for end trim. Measure stock before cutting; several patterns are tight.',
+         '<b>Kerf:</b> Allow 1/8" per cut and for end trim. Use measured full-length stock, not precut studs.',
          9.7, 13.5)
-    long_blank = hypot(75.5, 75.5 * 29 / 72) + 3.5 * (29 / 72) / hypot(1, 29 / 72)
-    assert long_blank < PART_LENGTH["D"]
-    copy(c, 36, 220, 344, '<b>Budget:</b> C$47.83 at the 2026-11-26 Swanson\'s Kitchener listed prices '
-         '(12 x 8-ft 2x4 and 1 x 10-ft 2x4). Excludes tax, hardware and delivery; '
-         'verify pickup stock before buying.', 9.7, 13.5)
-    text(c, 36, 142, '64 x 3 1/2" and 18 x 2 1/2" structural screws; 8 rated hooks.', 9.5)
+    span = 2 * layout.half_span
+    slope = 29 / span
+    long_blank = (span + 3.5) * hypot(1, slope) + 3.5 * slope
+    assert long_blank + .25 < layout.diagonal_blank
+    budget = sum(qty * {8: 3.55, 10: 5.23}[feet] for feet, qty in stock.items())
+    basket = " and ".join(f"{qty} x {feet}-ft 2x4" for feet, qty in sorted(stock.items()))
+    copy(c, 36, 214, 344, f"<b>Budget:</b> C${budget:.2f} at the 2026-11-26 Swanson's Kitchener listed prices "
+         f"({basket}). Excludes tax, hardware and delivery; verify pickup stock before buying.", 9.7, 13.5)
+    text(c, 36, 142, f'{screws[3.5]} x 3 1/2" and {screws[2.5]} x 2 1/2" structural screws; '
+         f'{layout.count} rated hooks.', 9.5)
     for i, st in enumerate(stations):
         y = 439 - 18 * i
         if i % 2 == 0:
             rect(c, 408, y - 5, 348, 17, PALE)
-        for x, value in zip((414, 475, 598, 670), (st.id, base.inch(st.x + 38.5), st.side, base.inch(st.seat))):
+        for x, value in zip((414, 475, 598, 670),
+                            (st.id, base.inch(st.x + layout.rail / 2), st.side, base.inch(st.seat))):
             text(c, x, y, str(value), 9.7)
-    copy(c, 408, 283, 348, '<b>Columns:</b> Station / offset / side / rim-seat height.<br/>'
-         '<b>Support centers:</b> 2 1/2" and 74 1/2" from the left end.<br/>'
+    supports = " and ".join(base.inch(x + layout.rail / 2) for x in layout.posts)
+    copy(c, 408, 229, 348, '<b>Columns:</b> Station / offset / side / rim-seat height.<br/>'
+         f'<b>Support centers:</b> {supports} from the left end, viewed from B.<br/>'
          '<b>Rail tops:</b> H1 64", H2 59 1/2", lower tie 34 1/4". '
          'Cleat bottoms 55 1/4". Rim seats 68 1/2" low and 82 1/2" high.',
          9.7, 13.5)
     line(c, 36, 115, 756, 115)
+    gap = base.inch(layout.width - (stations[-1].x - stations[0].x))
     copy(c, 36, 99, 710, '<b>Keep all three rails and D continuous.</b> Do not splice a rail or remove the diagonal. '
-         'Modules touching at the ends leave 15 1/2" between their nearest hooks, not 9".', 9.7, 13.5)
+         f'Modules touching at the ends leave {gap} between their nearest hooks, not 9". '
+         'Leave room for bikes and loading; do not assume modules can touch.', 9.7, 13.5)
     c.showPage()
 
 
-def assembly_page(c):
-    page(c, 3, "Assembly and limitations",
+def assembly_page(c, layout):
+    page(c, layout, 3, "Assembly and limitations",
          "Prototype only. Verify joints, hooks, stability and actual bike clearances before putting it into service.")
     columns = [
         [
-            '<b>End frames.</b> Copy the two Rev B end frames: doubled 72" skids, doubled 61" posts '
-            'and a mirrored pair of E braces on the outboard face of each end frame. See Rev B sheet 3, '
-            'steps 1 and 2, for the matching cuts and lap screw positions. Assemble the plies first.',
+            '<b>Skids and posts.</b> Stack each 72" skid flat. Use 2 1/2" screws at -30, -15, +5, +15, +30" '
+            'from skid center. Pair the 61" post plies face-to-face with the wide face toward the rails; '
+            'stitch with four 2 1/2" screws at floor heights 13, 26, 47, 54". Center each post on its skid.',
+            '<b>Skid braces.</b> Lap a mirrored 45-degree pair on each outboard face. The brace centerline '
+            'crosses the post center at 20" above floor. Cut plumb at that center and level 1/2" off floor. '
+            'Fit two 3 1/2" screws into the post (7/8" out from its midpoint, 1" above and below the brace centerline) '
+            'and two into the top skid ply (17" and 19" from center, at 2 1/4" height).',
             '<b>Rails.</b> Lap H1, H2 and R onto face A of both posts. Keep the 1" gap between '
             'H1 and H2. Through each rail at each post center, drive two screws, one 1" from each long edge. '
             'There are no bearing blocks; the rail/post screws transfer load.',
             '<b>Rear brace.</b> Lay out D at 9" on the left post center and 38" on the right, viewed from B. '
-            'Plumb-cut its ends flush with the posts. At each post center put one screw 1" above and one '
-            '1" below the brace centerline. This replaces both original Rev B row diagonals.',
-            '<b>Cleats.</b> Keep the same cleat face orientation as Rev B. Center cleats at their station '
-            'marks. Drive two screws through each header rail into each cleat from the opposite face, '
+            'Plumb-cut its ends flush with the outer post edges. At each post center put one screw '
+            '1" above and one 1" below the brace centerline.',
+            '<b>Cleats.</b> Place A cleats in front of the header rails and B cleats behind. Center each '
+            'cleat on its station. Drive two screws through each header rail into each cleat from the opposite face, '
             '1" from each long edge of that rail. '
             'Use rated structural screws and follow their manufacturer\'s installation and spacing limits.',
         ],
@@ -263,14 +316,9 @@ def assembly_page(c):
             '<b>Hooks.</b> A 25 lb Everbilt screw-in hook cannot support a 20 kg (44.1 lb) bike. '
             'Select compatible hardware rated above the actual bike weight for the intended mount, '
             'and check the installed hook does not conflict with the cleat screws. The hook shown in STEP is schematic.',
-            '<b>Load study.</b> The separate static STEP uses eight small force pads at the rim seats, '
-            'idealized bonded joints, generic isotropic material and fixed skid undersides. '
-            'The planned cases are eight loaded, side A only, side B only, and the same left half across both sides. '
-            'This all-2x4 revision has not been simulated.',
-            '<b>Not a capacity or stability check.</b> The calculation does not validate hook or screw pull-out, '
-            'wood splitting, long-term creep, horizontal racking or sliding and tip-over. The unsupported '
-            'rail span is twice that of Rev B. Do not assume its capacity transfers. Check the real joints '
-            'and stability independently before use.',
+            '<b>Unverified capacity.</b> Prior simulations do not apply. Closely spaced hooks and an unspliced '
+            'rail do not establish strength or stability. Do not load this prototype until the rail span and '
+            'overhang, joint and hook capacities, lateral racking and tip-over resistance have been checked.',
             '<b>Actual fit.</b> Check rim/tire fit, handlebar and pedal clearance, wheel swing, ceiling '
             'and loading aisles with the intended bikes. Keep people away from the possible fall zone.',
         ],
@@ -279,23 +327,27 @@ def assembly_page(c):
         text(c, x, 471, label, 11, A_COL, True)
         y = 453
         for block in blocks:
-            y = copy(c, x, y, 344, block, 10, 13.5) - 12
+            y = copy(c, x, y, 344, block, 9.6, 12.8) - 10
         assert y > 45
     c.showPage()
 
 
-def write_plan(stations):
-    plan = Canvas(str(OUT / "8-bike-rack-two-support-build-plan.pdf"), pagesize=landscape(letter))
-    plan.setTitle("Freestanding eight-bike rack - all-2x4 two-support prototype")
+def write_plan(layout, stations, envelope, screws):
+    plan = Canvas(str(OUT / f"{layout.stem}-build-plan.pdf"), pagesize=landscape(letter))
+    plan.setTitle(f"Freestanding {layout.count}-bike rack - all-2x4 two-support prototype")
     plan.setAuthor("Bike rack design")
-    layout_page(plan, stations)
-    cuts_page(plan, stations)
-    assembly_page(plan)
+    layout_page(plan, layout, stations, envelope)
+    cuts_page(plan, layout, stations, screws)
+    assembly_page(plan, layout)
     plan.save()
 
 
 if __name__ == "__main__":
-    wood, hooks, stations = parts()
-    write_static(wood, stations)
-    write_design(wood, hooks, stations)
-    write_plan(stations)
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--bikes", type=int, choices=(8, 11), default=8)
+    layout = EIGHT if parser.parse_args().bikes == 8 else ELEVEN
+    wood, hooks, stations = parts(layout)
+    if layout == EIGHT:
+        write_static(wood, stations)
+    envelope, screws = write_design(layout, wood, hooks, stations)
+    write_plan(layout, stations, envelope, screws)

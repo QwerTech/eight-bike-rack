@@ -10,6 +10,8 @@ Woodworking concepts for hanging adult bicycles vertically by their front wheels
 
 **Eleven is the geometric limit at 9 in pitch on straight, unspliced 8 ft headers:** eleven centers span 90 in; twelve would span 99 in before any end margin. The first and last hooks are 2 3/4 in from their rail ends and overhang the support centers by 5 1/2 in. There are six bikes on side A and five on side B. The frame is **95 1/2 × 72 × 88 1/2 in**; the parked reference envelope is about **119 × 82 × 91 in**, before aisles. Do not place eleven-bike modules end-to-end touching: their closest hooks would be only **5 1/2 in** apart and on the same face.
 
+**For a row of racks, use ten stations per module instead.** A proposed 90 in rail with ten stations at 9 in pitch leaves 4 1/2 in at each end. When two modules touch, the nearest hooks are on opposite faces, 9 in apart, and pairs on either face remain 18 in apart. Reverse the high/low pattern on every second module to keep the height stagger across the seam. The parked reference bikes cleared one another in this layout; loading clearance and capacity have not been verified. This is a layout recommendation, not a released ten-bike build plan.
+
 The two eight-bike frames are **78 1/2 × 72 × 88 1/2 in**; parked reference bikes occupy about **92 × 82 × 91 in**. Two eight-bike modules touching leave **15 1/2 in** between their nearest hooks. For all variants, check actual bike clearances during insertion and removal. The two-support concepts are prototypes, not a recommendation to remove the center support from an existing Rev B.
 
 [See the design gallery](#design-gallery) for pictures of all five racks.
@@ -46,7 +48,27 @@ The comparison setup uses approximate isotropic wood (E = 12 GPa, ν = 0.10, den
 
 No runs were submitted for the current all-2×4 two-support designs. The earlier two-support SimScale project used a 2×8 with seat blocks; its results do not apply. The eleven-bike geometry is not load-rated, and geometric fit does not establish a safe working load.
 
-**Hardware limit:** the [Everbilt 5/16 × 5 in screw-in hook](https://www.homedepot.ca/product/1000827202) is rated for **25 lb**, not **20 kg (44.1 lb)**. Use a compatible hook rated for the actual bike and intended mounting. Check joint details and freestanding stability independently before use.
+## Bike hook options
+
+A **20 kg bike is 44.1 lb**. The C$1.97 Everbilt baseline is too light-duty; no hook verified at that price met the load target. The **Onward 2252B** is the lowest-priced higher-rated screw-in candidate found: [Onward specifies a 60 lb safe working load](https://www.onwardhardware.com/ca/en/category/shelving-and-storage-hardware/vinyl-coated-hooks/bicycle-hook/1047582/sku-2252B). No Kitchener–Waterloo pickup was verified for this model.
+
+Canadian prices checked 2026-11-26, before tax and shipping. Stock can change. Ratings are for the product as specified by its supplier, not for the rack.
+
+| Hook | Listed rating | C$ each / 10 | Availability and fit notes |
+|---|---:|---:|---|
+| [Everbilt 5/16 × 5 in screw-in, Home Depot](https://www.homedepot.ca/product/1000827202) | 25 lb | $1.97 / $19.70 | Kitchener West showed 118. Not for 20 kg bikes. |
+| **[Onward 2252B screw-in, Alf Curtis](https://www.alfcurtis.com/2850603/product/Onward-2252B)** | **60 lb** | **$2.99 / $29.90** | Peterborough ship-to-store option shown; no local stock or delivered quote confirmed. |
+| [Onward 2252B screw-in, Preston Hardware](https://www.prestonhardware.com/product/onward-2252b-bicycle-hook-red/) | 60 lb | $3.59 / $35.90 | Ottawa showed 10. For ten shipped to Kitchener–Waterloo, **$55.89** before tax under the [published shipping policy](https://www.prestonhardware.com/frequently-asked-questions/#faq-shipping-delivery); verify checkout. |
+| [Powerfist 8321275 screw-in, Princess Auto](https://www.princessauto.com/product/pa0008321275-3-3-4-in-heavy-duty-bicycle-tool-hook/PA0008321275) | 33 lb | $5.99 / $59.90 | Online availability shown, local pickup unchecked. Not for 20 kg bikes. |
+| [Stinson 54064 large bike hook, RONA+](https://www.rona.ca/en/product/large-bike-hook-black-00336034) | 75 lb listed | $8.69 / $86.90 | Kitchener page showed 10 but also an orderability warning. Confirm stock and the rating for side-face mounting. |
+| [Husky vertical wall-mount bike hook, Home Depot](https://www.homedepot.ca/product/1001854687) | 50 lb | $8.98 / $89.80 | Kitchener West showed 2. Can mount directly per the listing; verify its plate and screw pattern fit the cleat. |
+| [Mastercraft 046-8420-4 screw-in, Canadian Tire](https://www.canadiantire.ca/en/pdp/mastercraft-screw-mount-bike-hook-bike-hanger-12-x-12-x-1-5-in-up-to-34-kgs-0468420p.html) | 75 lb vertical; 40 lb horizontal | $8.99 / $89.90 | Kitchener West showed 53. Do not assume the 75 lb rating applies with the shank driven horizontally into a cleat. |
+| [Crawford SH18-25 screw-in, RONA](https://www.rona.ca/en/product/crawford-steel-large-screw-in-hook-for-bike-sh18-25-0033172) | Conflicting: 100 lb headline; 75 lb vertical / 40 lb horizontal in details | Not verified | Not available for immediate purchase in Kitchener. Do not use the headline rating to size the hook. |
+| [Mastercraft 068-7091-0 wall mount, Canadian Tire](https://www.canadiantire.ca/en/pdp/mastercraft-wall-mount-bike-hook-bike-hanger-up-to-25-kgs-0687091p.html) | 25 kg (55 lb) | $18.99 / $189.90 | Kitchener West showed 11. Backplate and mounting pattern must fit; not a screw-in replacement. |
+
+[Home Hardware's single 2252B](https://www.homehardware.ca/en/vinyl-bicycle-storage-hook-6/p/2363051) was marked discontinued at the selected dealer. [Home Depot's Onward assortment](https://www.homedepot.ca/product/1001565359) contains only four 2252B bike hooks per $29.98 pack, so ten stations need three packs ($89.94). The Fuller screw-in (30 lb) and Everbilt metal wall-mount (40 lb) were also below the target. No delivered price or reliable rating was verified for a cheaper marketplace substitute.
+
+Before buying a full set, check one hook against the widest rim and tire. Confirm its rating with the shank horizontal in wood, the required pilot hole and embedment, and fit on the **1 1/2 in cleat face**. A different hook can change wheel position and spacing; its rating does not validate the frame or its joints.
 
 ## Files
 
@@ -64,13 +86,15 @@ Import the **design STEP** into Onshape for the assembly, reference bikes and in
 
 ## Design gallery
 
-These pictures were rendered directly from the design STEP files. The original four-bike model does not include reference bikes.
+These pictures were rendered directly from the design STEP files. Outlines and contrasting wood tones show where separate boards touch: the upright uses two 2×4s side by side, and the skid uses two 2×4s stacked flat. The CAD geometry is unchanged. The original four-bike model has solid 4×4 supports and does not include reference bikes.
 
 ### Eleven bikes, two supports
 
 ![Eleven-bike rack with reference bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png)
 
 ![Eleven-bike frame without the reference bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-frame-preview.png)
+
+![Close-up showing two side-by-side 2×4s in the upright and two stacked 2×4s in the floor skid](_attachments/eight-bike-rack/11-bike-rack-two-support-end-detail.png)
 
 ### Eight bikes, two supports
 

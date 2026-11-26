@@ -10,9 +10,9 @@ Woodworking concepts for hanging adult bicycles vertically by their front wheels
 
 **Eleven is the geometric limit at 9 in pitch on straight, unspliced 8 ft headers:** eleven centers span 90 in; twelve would span 99 in before any end margin. The first and last hooks are 2 3/4 in from their rail ends and overhang the support centers by 5 1/2 in. There are six bikes on side A and five on side B. The frame is **95 1/2 × 72 × 88 1/2 in**; the parked reference envelope is about **119 × 82 × 91 in**, before aisles. Do not place eleven-bike modules end-to-end touching: their closest hooks would be only **5 1/2 in** apart and on the same face.
 
-![Eleven-bike rack rendered from the STEP assembly](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png)
-
 The two eight-bike frames are **78 1/2 × 72 × 88 1/2 in**; parked reference bikes occupy about **92 × 82 × 91 in**. Two eight-bike modules touching leave **15 1/2 in** between their nearest hooks. For all variants, check actual bike clearances during insertion and removal. The two-support concepts are prototypes, not a recommendation to remove the center support from an existing Rev B.
+
+[See the design gallery](#design-gallery) for pictures of all five racks.
 
 ## Lumber sourcing in Kitchener–Waterloo
 
@@ -57,7 +57,33 @@ Import the **design STEP** into Onshape for the assembly, reference bikes and in
 | **Eleven bikes, two-support prototype** | [CAD](_attachments/eight-bike-rack/11-bike-rack-two-support.step) | [Prototype plan](_attachments/eight-bike-rack/11-bike-rack-two-support-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png) · [Bare frame](_attachments/eight-bike-rack/11-bike-rack-two-support-frame-preview.png) | — |
 | Eight bikes, two-support prototype | [CAD](_attachments/eight-bike-rack/8-bike-rack-two-support.step) | [Prototype plan](_attachments/eight-bike-rack/8-bike-rack-two-support-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/8-bike-rack-two-support-preview.png) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-two-support-static-study.step) |
 | Eight bikes, Rev B | [CAD](_attachments/eight-bike-rack/8-bike-rack-rev-b.step) | [Build plan](_attachments/eight-bike-rack/8-bike-rack-rev-b-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/8-bike-rack-rev-b-preview.png) | [Study STEP](_attachments/eight-bike-rack/8-bike-rack-static-study.step) |
-| Four bikes, Rev B (historical) | [CAD](_attachments/eight-bike-rack/4-bike-rack-rev-b.step) | [Combined Rev B plan](_attachments/eight-bike-rack/bike-rack-rev-b-build-plan.pdf) | — | — |
-| Original four bikes (historical) | [CAD](_attachments/eight-bike-rack/four-bike-rack.step) | [Build plan](_attachments/eight-bike-rack/four-bike-rack-build-plan.pdf) | — | — |
+| Four bikes, Rev B (historical) | [CAD](_attachments/eight-bike-rack/4-bike-rack-rev-b.step) | [Combined Rev B plan](_attachments/eight-bike-rack/bike-rack-rev-b-build-plan.pdf) | [With bikes](_attachments/eight-bike-rack/4-bike-rack-rev-b-preview.png) | — |
+| Original four bikes (historical) | [CAD](_attachments/eight-bike-rack/four-bike-rack.step) | [Build plan](_attachments/eight-bike-rack/four-bike-rack-build-plan.pdf) | [Frame](_attachments/eight-bike-rack/four-bike-rack-preview.png) | — |
 
 **Generator sources:** [original rack](_attachments/eight-bike-rack/bike_rack.py), [Rev B](_attachments/eight-bike-rack/bike_rack_rev_b.py), [Rev B study](_attachments/eight-bike-rack/bike_rack_static_model.py), [two-support designs](_attachments/eight-bike-rack/bike_rack_two_support.py). Use Python 3.12, `build123d` 0.11.1 and `reportlab` 5.0.0. Run `python bike_rack_two_support.py --bikes 11` for the eleven-bike design or `--bikes 8` for the eight-bike design and study geometry.
+
+## Design gallery
+
+These pictures were rendered directly from the design STEP files. The original four-bike model does not include reference bikes.
+
+### Eleven bikes, two supports
+
+![Eleven-bike rack with reference bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-preview.png)
+
+![Eleven-bike frame without the reference bikes](_attachments/eight-bike-rack/11-bike-rack-two-support-frame-preview.png)
+
+### Eight bikes, two supports
+
+![Eight-bike rack with two supports and one rear diagonal](_attachments/eight-bike-rack/8-bike-rack-two-support-preview.png)
+
+### Eight bikes, Rev B
+
+![Rev B eight-bike rack with three supports and two rear diagonals](_attachments/eight-bike-rack/8-bike-rack-rev-b-preview.png)
+
+### Four bikes, Rev B
+
+![Rev B four-bike rack made of 2x4s, with reference bikes](_attachments/eight-bike-rack/4-bike-rack-rev-b-preview.png)
+
+### Original four-bike rack
+
+![Original four-bike frame with 4x4 posts and a 2x8 header](_attachments/eight-bike-rack/four-bike-rack-preview.png)
